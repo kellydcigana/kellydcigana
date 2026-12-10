@@ -1750,23 +1750,51 @@ body.modal-open {
   overflow: hidden;
 }
 
-/* MODAL EM TELAS MENORES */
+
+/* FORMULÁRIO DE CONSULTA: ESCONDIDO ATÉ O CLIQUE */
+
+.consultation-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.consultation-modal.active {
+  display: flex;
+}
+
+.consultation-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(7px);
+}
+
+.consultation-content {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 650px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 40px;
+  background: #20151e;
+  border: 1px solid rgba(199, 165, 107, 0.4);
+  color: var(--text);
+}
+
+body.modal-open {
+  overflow: hidden;
+}
 
 @media (max-width: 600px) {
-  .consultation-modal {
-    padding: 12px;
-  }
-
   .consultation-content {
+    padding: 25px 18px;
     max-height: 94vh;
-    padding: 30px 20px;
-  }
-
-  .consultation-content h2 {
-    font-size: 35px;
-  }
-
-  .selected-method {
-    padding: 15px;
   }
 }
+
